@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noite dos Sedentos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style> 
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo-area">
+      <img src="Imagens/Logo.png" alt="Logo Vampiro" />
+      <h1>Noite dos Sedentos</h1>
+    </div>
+    <nav>
+      <a href="#historia">História</a>
+      <a href="#inimigos">Inimigos</a>
+      <a href="#mecanicas">Mecânicas</a>
+      <a href="#compra">Compra</a>
+      <a href="#gameplay">Gameplay</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="historia">
+      <h2>História</h2>
+      <p>Em uma região dos Montes Cárpatos, um pequeno vilarejo enfrenta uma crise de desabastecimento de bolsas de sangue. A situação é agravada pela localização remota do vilarejo, situado atrás da Transilvânia, a lendária terra dos vampiros. 
+
+Coincidindo com a crise, a Transilvânia está sob o efeito da lua nova, um período em que os vampiros se encontram em seu estado mais vulnerável e sedento por sangue. A travessia da cidade se torna extremamente perigosa, impedindo que qualquer pessoa se aventure por seus caminhos. 
+
+Diante dessa situação crítica, um grupo de cientistas se unem para encontrar uma solução. Eles desenvolvem o robô "Pito 0.4", um androide de última geração, projetado para realizar a perigosa jornada até o vilarejo e entregar as bolsas de sangue necessárias. 
+
+Pito 0.4 é equipado com tecnologia de ponta, incluindo sistema de navegação autônomo e repertório anti-vampiro. Sua missão é crucial para garantir a sobrevivência do vilarejo e seus habitantes.
+</p>
+      <img class="historia-img" src="https://kanto.legiaodosherois.com.br/w750-h450-k1/wp-content/uploads/2020/07/legiao_iF9SVMpeOI6T.jpg.webp" alt="Imagem História" />
+    </section>
+
+    <section id="inimigos">
+      <h2>Inimigos</h2>
+      <div class="carrossel">
+        <button class="carrossel-btn left">&#10094;</button>
+        <img class="active" src="Imagens/morcego.jpg"/>
+        <img src="Imagens/boss.jpg"/>
+        <button class="carrossel-btn right">&#10095;</button>
+      </div>
+    </section>
+
+    <section id="mecanicas">
+      <h2>Mecânicas</h2>
+      <p>O jogador irá percorrer a fase caindo e derrotando inimigos. O herói pode ser controlado usando as teclas W, A, S e D, sendo que A move para a esquerda, D para a direita, W pode ser usado para andar para frente, e S para trás. O pulo é realizado com a barra de espaço. O ataque principal acontece ao pressionar o botão esquerdo do mouse, ativando a lanterna e causando dano aos inimigos que forem atingidos e o ataque secundário acontece quando é pressionado a tecla Q, o personagem joga água benta, que causa 2x mais dano do que a lanterna no inimigo. O personagem sofre dano ao encostar em inimigos, sendo necessário desviar ou derrotá-los antes do contato</p>
+    </section>
+
+    <section id="compra">
+      <h2>Onde Comprar?</h2>
+      <div class="botoes-compra">
+        <a href="https://store.steampowered.com/?l=portuguese" target="_blank">Compre na Steam</a>
+        <a href="https://www.playstation.com/pt-br" target="_blank">PlayStation Store</a>
+        <a href="https://www.xbox.com/pt-BR/microsoft-store" target="_blank">Xbox Live</a>
+      </div>
+    </section>
+
+    <section id="gameplay">
+      <h2>Gameplay</h2>
+      <p>Confira abaixo um vídeo de gameplay</p>
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/GqBAIK05NrA" title="Gameplay" allowfullscreen></iframe>
+    </section>
+  </main>
+
+  <footer>&copy; 2025 Noite dos Sedentos — Todos os direitos reservados.<br>
+  Contato: <a href="mailto:luis.nascimento@nave.org.br">luis.nascimento@nave.org.br</a>
+
+    <script>
+    // Script do carrossel
+    const imagens = document.querySelectorAll(".carrossel img");
+    const btnEsquerda = document.querySelector(".carrossel-btn.left");
+    const btnDireita = document.querySelector(".carrossel-btn.right");
+    let indiceAtual = 0;
+
+    function mostrarImagem(index) {
+      imagens.forEach((img, i) => {
+        img.classList.remove("active");
+        if (i === index) {
+          img.classList.add("active");
+        }
+      });
+    }
+
+    btnEsquerda.addEventListener("click", () => {
+      indiceAtual = (indiceAtual - 1 + imagens.length) % imagens.length;
+      mostrarImagem(indiceAtual);
+    });
+
+    btnDireita.addEventListener("click", () => {
+      indiceAtual = (indiceAtual + 1) % imagens.length;
+      mostrarImagem(indiceAtual);
+    });
+  </script>
+</body>
+</html>
+
